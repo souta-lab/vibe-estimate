@@ -104,9 +104,9 @@ What changed and why:
 
 - `READ_TOKENS_PER_FILE` 900 → 150 and `SYSTEM_OVERHEAD_TOKENS` 6000 → 5000. At these scopes the per-round context dominates; agents skim, grep, and read selectively rather than reading every file end to end, so the v0.1 per-file charge overshot by 2–4×.
 - New `docs` task type (2 rounds, output ratio 0.2). A spec-driven documentation fix measured far below every code task type; v0.1 had no fitting category for it.
-- Rounds, the ×1.25 history-growth factor, the ×0.6/×1.8 range factors, and prices are unchanged — the measured totals already fell inside the low–high band for all 5 fit runs. `test/calibration.test.ts` pins this fixture so future coefficient changes must keep the fit.
+- Rounds, the ×1.25 history-growth factor, the ×0.6/×1.8 range factors, and prices are unchanged; the measured totals already fell inside the low–high band for all 5 fit runs. `test/calibration.test.ts` pins this fixture so future coefficient changes must keep the fit.
 
-Out of fit: the same night produced 3 document-generation runs from a written brief (actuals 61,743 / 95,155 / 144,099 tokens). Two can be expressed as corpus files/prose lines and land at −55% / −71% under this model; the third read a JSON-heavy corpus that files/LOC cannot express at all. Prose generation re-reads its corpus across many turns at roughly per-token cost, which a code-oriented files/LOC model structurally underestimates. Document generation is therefore uncalibrated — do not use these estimates for it.
+Out of fit: the same night produced 3 document-generation runs from a written brief (actuals 61,743 / 95,155 / 144,099 tokens). Two can be expressed as corpus files/prose lines and land at −55% / −71% under this model; the third read a JSON-heavy corpus that files/LOC cannot express at all. Prose generation re-reads its corpus across many turns at roughly per-token cost, which a code-oriented files/LOC model structurally underestimates. Document generation is therefore uncalibrated; do not use these estimates for it.
 
 Extrapolation warning: the fit covers working sets up to ~5,200 LOC. Behavior on large codebases is unvalidated.
 
